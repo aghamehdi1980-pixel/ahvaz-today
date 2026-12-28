@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>اهواز امروز | Ahvaz Today</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1; --ink:#14201d; --muted:#5b6b66;
+  --line:#dce5e1; --brand:#0b5d54; --brand-ink:#ffffff; --accent:#c47b12; --accent-soft:#fdf0dc;
+  --war:#9c2b2b; --war-soft:#fbe9e9; --khz:#0b5d54; --khz-soft:#e2f0ec; --car:#7a4a08; --car-soft:#fdf0dc;
+  --ok:#177245; --bad:#b3261e; --brand-deep:#063f38; --gold:#e8b25e;
+  --shadow:0 1px 3px rgba(16,40,35,.08),0 8px 24px rgba(16,40,35,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1412;--surface:#16201d;--surface2:#1c2925;--ink:#e8efec;--muted:#9db0a8;--line:#26362f;
+  --brand:#12836f;--accent:#e2a13d;--accent-soft:#33270f;--war:#e08a8a;--war-soft:#38201f;
+  --khz:#5fc4ae;--khz-soft:#14322b;--car:#e8b25e;--car-soft:#33270f;--ok:#5cc98a;--bad:#f08a84;
+  --brand-deep:#082b27;--gold:#e8b25e;
+  --shadow:0 1px 3px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:38px}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* header — newspaper masthead with the Karun bridge line */
+.topbar{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(115deg,var(--brand-deep) 0%,var(--brand) 58%,var(--brand-deep) 130%)}
+.topbar::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,255,255,.35) 118px 119px)}
+.topbar .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;
+  gap:18px;padding-top:30px;padding-bottom:58px}
+.brand{min-width:0}
+.brand h1{margin:0;font-size:clamp(40px,7vw,64px);font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.brand h1 span{color:var(--gold)}
+.brand .en{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:8px;direction:ltr;
+  font-size:clamp(12px,2vw,15px);font-weight:700;letter-spacing:.46em;color:#f3d9ae;white-space:nowrap}
+.brand .en::after{content:"";order:-1;height:1px;width:min(180px,32vw);
+  background:linear-gradient(90deg,transparent,var(--gold))}
+.top-meta{min-width:196px;text-align:center;padding:14px 20px 12px;border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;background:rgba(4,32,28,.34);backdrop-filter:blur(6px);line-height:1.8}
+.top-meta .clock{font-size:30px;font-weight:900;line-height:1.25;font-variant-numeric:tabular-nums}
+.top-meta .date{font-size:13.5px;font-weight:600}
+.top-meta .zone{font-size:12px;color:#f3d9ae}
+.bridge{position:absolute;inset-inline:0;bottom:0;width:100%;height:64px;pointer-events:none}
+.live-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#ff5a4e;
+  box-shadow:0 0 0 5px rgba(255,90,78,.18);animation:pulse 1.6s infinite}
+@media(max-width:640px){
+  .topbar .wrap{gap:12px;padding-top:22px;padding-bottom:50px}
+  .brand h1{font-size:clamp(34px,11vw,44px)}
+  .brand .en{letter-spacing:.3em;gap:9px}
+  .brand .en::after{display:none}
+  .top-meta{min-width:0;padding:10px 12px 8px;border-radius:14px}
+  .top-meta .clock{font-size:21px}
+  .top-meta .date{font-size:11.5px;line-height:1.7}
+  .top-meta .zone{display:none}
+  .bridge{height:46px}
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}html{scroll-behavior:auto}}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.controls .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14.5px;display:inline-flex;gap:7px;align-items:center}
+.tab .n{font-size:12px;background:var(--surface2);border-radius:999px;padding:0 8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab[aria-selected="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+.refresh-btn{margin-inline-start:auto;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:6px 18px;font-weight:800}
+.refresh-btn:disabled{opacity:.55;cursor:wait}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;border:0;background:none;outline:none;min-height:40px;min-width:0}
+select.src-filter{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 10px;min-height:42px;max-width:100%}
+.status-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.status-line b{color:var(--ink)}
+.progress{flex:1 1 140px;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;min-width:100px}
+.progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .4s}
+
+/* feed */
+main .wrap{padding-top:18px;padding-bottom:10px}
+.lead{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px;display:grid;grid-template-columns:1.15fr 1fr;cursor:pointer}
+.lead img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+.lead .body{padding:20px}
+.lead h2{margin:8px 0;font-size:clamp(19px,3.4vw,26px);line-height:1.55}
+.lead p{color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:720px){.lead{grid-template-columns:1fr}.lead img{min-height:0;aspect-ratio:16/9}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{width:100%;aspect-ratio:16/8.5;object-fit:cover;display:block;background:var(--surface2)}
+.card .body{padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.meta img.av{width:24px;height:24px;border-radius:50%;object-fit:cover;background:var(--surface2)}
+.meta .ch{font-weight:800;color:var(--ink)}
+.meta time{font-variant-numeric:tabular-nums}
+.badge{font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 10px}
+.badge.war{background:var(--war-soft);color:var(--war)}
+.badge.khz{background:var(--khz-soft);color:var(--khz)}
+.badge.car{background:var(--car-soft);color:var(--car)}
+.card h3{margin:0;font-size:16.5px;line-height:1.65;cursor:pointer}
+.card h3:hover{color:var(--brand)}
+.card .txt{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.actions{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.act{border:1px solid var(--line);background:none;border-radius:9px;padding:3px 13px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;min-height:36px}
+.act:hover{border-color:var(--brand);color:var(--brand)}
+.act.saved{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.skel{height:190px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface2) 40%,var(--surface) 50%,var(--surface2) 60%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);font-size:17px;display:block;margin-bottom:6px}
+.more[hidden]{display:none}
+.more{display:block;margin:22px auto 6px;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:8px 34px;font-weight:800}
+
+/* sources */
+.sources{margin:26px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.sources summary{cursor:pointer;padding:14px 18px;font-weight:800;min-height:44px}
+.sources .inner{padding:0 18px 16px}
+.sources h4{margin:14px 0 8px;font-size:14px}
+.src-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px;font-size:13px}
+.src-item{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.src-item a{text-decoration:none;color:var(--ink);font-weight:600}
+.src-item .u{color:var(--muted);direction:ltr;font-size:12px}
+.src-item .st{margin-inline-start:auto;font-size:12px;white-space:nowrap}
+.st.ok{color:var(--ok)} .st.bad{color:var(--bad)} .st.wait{color:var(--muted)}
+.src-item button{border:1px solid var(--line);background:none;border-radius:7px;font-size:12px;padding:0 9px;min-height:30px}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:26px 16px 34px;line-height:2}
+footer .credit{font-weight:800;color:var(--ink)}
+
+/* reader */
+.overlay{position:fixed;inset:0;background:rgba(8,18,15,.62);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:min(760px,100%);max-height:92dvh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:720px){.overlay{align-items:center;padding:24px}.sheet{border-radius:18px}}
+.sheet .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.sheet .bar .sp{flex:1}
+.sheet img.hero{width:100%;border-radius:12px;margin-bottom:14px}
+.sheet h2{margin:6px 0 12px;font-size:21px;line-height:1.6}
+.sheet .full{white-space:pre-line;font-size:var(--read-size,16.5px);line-height:2.05}
+.sheet .full a{word-break:break-all}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 22px;font-weight:700;font-size:14px;z-index:80;opacity:0;pointer-events:none;transition:opacity .3s;text-align:center}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <h1>اهواز <span>امروز</span></h1>
+      <div class="en"><span class="live-dot" aria-hidden="true"></span>AHVAZ TODAY</div>
+    </div>
+    <div class="top-meta">
+      <div class="clock" id="clock">—</div>
+      <div class="date" id="jalali">—</div>
+      <div class="zone">به وقت تهران</div>
+    </div>
+  </div>
+  <svg class="bridge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g fill="none" stroke-linecap="round">
+      <path d="M-20 72 H1220" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+      <path d="M120 72 C330 6 870 6 1080 72" stroke="#e8b25e" stroke-width="4"/>
+      <path d="M210 72 C380 28 820 28 990 72" stroke="rgba(255,255,255,.38)" stroke-width="2"/>
+      <g stroke="rgba(255,255,255,.42)" stroke-width="2">
+        <path d="M240 52 V72M330 36 V72M420 27 V72M510 22 V72M600 20 V72M690 22 V72M780 27 V72M870 36 V72M960 52 V72"/>
+      </g>
+      <path d="M-20 84 C120 76 240 92 380 84 S640 76 780 84 S1040 92 1220 84"
+        stroke="rgba(127,216,196,.55)" stroke-width="3"/>
+    </g>
+  </svg>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="دسته‌بندی خبرها">
+      <button class="tab" role="tab" data-cat="all" aria-selected="true">همه <span class="n" data-count="all">۰</span></button>
+      <button class="tab" role="tab" data-cat="war" aria-selected="false">جنگ و مقاومت <span class="n" data-count="war">۰</span></button>
+      <button class="tab" role="tab" data-cat="khz" aria-selected="false">خوزستان و اهواز <span class="n" data-count="khz">۰</span></button>
+      <button class="tab" role="tab" data-cat="saved" aria-selected="false">ذخیره‌شده‌ها <span class="n" data-count="saved">۰</span></button>
+      <button class="refresh-btn" id="refreshBtn" type="button">↻ بروزرسانی</button>
+    </nav>
+    <div class="row2">
+      <label class="search"><span aria-hidden="true">🔎</span>
+        <input id="search" type="search" placeholder="جست‌وجو در خبرها…" aria-label="جست‌وجو در خبرها">
+      </label>
+      <select class="src-filter" id="srcFilter" aria-label="فیلتر بر اساس کانال">
+        <option value="">همه کانال‌ها</option>
+      </select>
+    </div>
+    <div class="status-line" aria-live="polite">
+      <span id="statusText">در حال دریافت خبرها از کانال‌ها…</span>
+      <span class="progress" id="progressWrap"><i id="progressBar"></i></span>
+      <span id="lastUpdate"></span>
+      <span id="nextUpdate"></span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section id="leadBox"></section>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div id="emptyBox"></div>
+    <button class="more" id="moreBtn" type="button" hidden>خبرهای بیشتر</button>
+
+    <details class="sources" id="sourcesBox">
+      <summary>وضعیت منابع (<span id="srcSummary">…</span>)</summary>
+      <div class="inner" id="sourcesInner"></div>
+    </details>
+  </div>
+</main>
+
+<footer>
+  هر خبر عیناً از کانال تلگرام خودش خوانده می‌شود و لینک «منبع» به همان پست می‌رود؛ خبر ساختگی در این صفحه نیست.<br>
+  <span class="credit">طراح و تولید کننده: مهدی طالقانی</span>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="حالت خواندن">
+  <article class="sheet" id="sheet"></article>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- منابع ---------- */
+var CATS = { war:"جنگ و مقاومت", khz:"خوزستان و اهواز", car:"کار آنلاین" };
+var CHANNELS = [
+ /* جنگ و مقاومت */
+ ["TasnimNews","تسنیم","war"],["Farsna","فارس","war"],["Mehrnews","مهر","war"],
+ ["MehrnewsIntl","بین‌الملل مهر","war"],["isna94","ایسنا","war"],["snntv","خبرگزاری دانشجو","war"],
+ ["iribnews","صداوسیما","war"],["AlalamFa","العالم فارسی","war"],["Nournews_IR","نورنیوز","war"],
+ ["mashreghnews_channel","مشرق","war"],["BBCPersian","بی‌بی‌سی فارسی","war"],["indypersian","ایندیپندنت فارسی","war"],
+ ["FarsiVOA","صدای آمریکا فارسی","war"],["dw_farsi","دویچه‌وله فارسی","war"],["Alarabiya_far","العربیه فارسی","war"],
+ ["akhbarJM","اخبار جبهه مقاومت","war"],["SABERIN_NEWS","صابرین نیوز","war"],["iswnews","تحولات جهان اسلام","war"],
+ ["SyrianToPersian","اخبار سوریه به فارسی","war"],["iraq_aqlim","اخبار عراق به فارسی","war"],
+ ["nezamitarin","نظامی‌ترین","war"],["amenitmedia","راه امنیت","war"],["mersadint","مرصاد مدیا","war"],
+ ["persian_trend_official","پرشین ترند","war"],["rastakhiz_persian","رستاخیز","war"],
+ ["final_battle313","نبرد نهایی","war"],["m_Mahdibaba","اخبار جنگ محمد مهدی بابایی","war"],
+ ["BisimchiMedia","بیسیمچی مدیا","war"],["Iranian_Militarism","Iranian Militarism","war"],
+ ["khabarrmardomi","خبر مردمی","war"],["monem_ps","مُنعِم فلسطینی","war"],
+ ["Israel_Studies","مطالعات رژیم صهیونیستی","war"],["Selahvasiyasatt","سلاح و سیاست","war"],
+ ["sarkhats","سرخط اخبار جنگ","war"],["shishenews","اخبار جنگ و مذاکرات","war"],
+ ["kheybarshekan","خیبرشکن","war"],["fighter_radar","فایتر رادار","war"],
+ /* خوزستان و اهواز */
+ ["irnakhuzestan","ایرنا خوزستان","khz"],["iribnews_khouzestan","صداوسیمای خوزستان","khz"],
+ ["KhuzestanFars","فارس خوزستان","khz"],["khozkhabar","شبکه خبری خوزستان","khz"],
+ ["Khouzestan_today","آخرین خبر خوزستان","khz"],["khouz","خوزنیوز","khz"],
+ ["khuzestankhabar","خوزستان خبر اهواز","khz"],["Khoozestankhabar","کانال خبری خوزستان","khz"],
+ ["khabar_khozz","اخبار فوری خوزستان","khz"],["KhuzWeather","خوز فوری","khz"],
+ ["jonoobfarda","جنوب فردا","khz"],["khuzpress","خوزپرس","khz"],["hoornews1","هورنیوز","khz"],
+ ["asrejonoob","عصر جنوب","khz"],["Khuzestan_Fouri","خوزستان اهواز فوری","khz"],
+ ["kahbarkhouzestan","خبر خوزستان اهواز","khz"],["kh_zb","خوزستان آنلاین","khz"],
+ ["ahvazkhabari","شبکه خبری اهواز","khz"],["ahwazjournal","اهواز ژورنال","khz"],
+ ["havashenasikhz","هواشناسی خوزستان","khz"],["ahvazccim","اتاق بازرگانی اهواز","khz"],
+ ["scu_chamran","دانشگاه شهید چمران","khz"],["dezmehrab","دزمهراب دزفول","khz"],
+ ["dezna","دزنا۲۴","khz"],["mahshahrnewss","ماهشهر نیوز","khz"],["mahshahr","ماهشهریا","khz"],
+ ["behbahankhabar","بهبهان خبر","khz"],["khabarbehbahan","خبر بهبهان","khz"],
+ ["akhbar_andimeshk","اخبار اندیمشک","khz"],["eizna2","ایزنا ایذه","khz"],["Egzar","اگزار شوش","khz"],
+ ["ABADAN_VOICE","آبادان ویس","khz"],["aboifaras","ابوالفارس رامهرمز","khz"],
+ ["khccima","اتاق بازرگانی خرمشهر","khz"],
+ ["caronline","کار آنلاین","khz"]
+].map(function(c,i){ return {user:c[0], name:c[1], cat:c[2], idx:i, state:"wait", count:0}; });
+
+/* پروکسی‌های CORS برای خواندن پیش‌نمایش عمومی تلگرام (t.me/s/) */
+var PROXIES = [
+  function(u){ return "https://corsproxy.site/?url=" + encodeURIComponent(u); },
+  function(u){ return "https://corsproxy.link/?" + encodeURIComponent(u); },
+  function(u){ return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+  function(u){ return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); }
+];
+
+/* ---------- وضعیت ---------- */
+var posts = new Map();       /* id -> post */
+var saved = new Set();       /* ذخیره در همین نشست */
+var activeCat = "all", query = "", srcFilter = "", shown = 30;
+var loading = false, doneCount = 0, lastOkAt = null, nextAt = null, readSize = 16.5;
+var $ = function(id){ return document.getElementById(id); };
+var faNum = function(n){ return Number(n).toLocaleString("fa-IR"); };
+
+function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function norm(s){ return String(s||"").toLowerCase()
+  .replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ه").replace(/ؤ/g,"و")
+  .replace(/[ً-ٰٟ]/g,"").replace(/‌/g," ").replace(/\s+/g," ").trim(); }
+function relTime(ts){
+  var d = Date.now() - ts, m = Math.floor(d/60000);
+  if (m < 1) return "همین حالا";
+  if (m < 60) return faNum(m) + " دقیقه پیش";
+  var h = Math.floor(m/60);
+  if (h < 24) return faNum(h) + " ساعت پیش";
+  var day = Math.floor(h/24);
+  if (day < 7) return faNum(day) + " روز پیش";
+  return new Intl.DateTimeFormat("fa-IR",{day:"numeric",month:"long",timeZone:"Asia/Tehran"}).format(ts);
+}
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},3200); }
+
+/* ---------- ساعت و تاریخ ---------- */
+function tickClock(){
+  var now = new Date();
+  $("clock").textContent = new Intl.DateTimeFormat("fa-IR",
+    {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Tehran"}).format(now);
+  $("jalali").textContent = new Intl.DateTimeFormat("fa-IR",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Tehran"}).format(now);
+  if (nextAt && !loading){
+    var s = Math.max(0, Math.round((nextAt - Date.now())/1000));
+    $("nextUpdate").textContent = "بروزرسانی خودکار بعدی تا " +
+      faNum(Math.floor(s/60)) + ":" + faNum(("0"+(s%60)).slice(-2)) + " دیگر";
+  }
+}
+setInterval(tickClock, 1000); tickClock();
+
+/* ---------- خواندن یک کانال ---------- */
+function fetchWithTimeout(url, ms){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl && setTimeout(function(){ ctrl.abort(); }, ms);
+  return fetch(url, ctrl ? {signal:ctrl.signal} : {}).then(function(r){
+    clearTimeout(timer);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  }, function(e){ clearTimeout(timer); throw e; });
+}
+function textOf(el){
+  if (!el) return "";
+  var clone = el.cloneNode(true);
+  clone.querySelectorAll("br").forEach(function(br){ br.replaceWith("\n"); });
+  clone.querySelectorAll("img.emoji, i.emoji").forEach(function(em){
+    em.replaceWith(em.getAttribute("alt") || ""); });
+  return clone.textContent.replace(/\n{3,}/g,"\n\n").trim();
+}
+function parseChannel(html, ch){
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  var wraps = doc.querySelectorAll(".tgme_widget_message_wrap");
+  var out = [];
+  wraps.forEach(function(w){
+    var msg = w.querySelector(".tgme_widget_message");
+    var postId = msg && msg.getAttribute("data-post");
+    if (!postId) return;
+    var text = textOf(w.querySelector(".tgme_widget_message_text"));
+    var timeEl = w.querySelector("time[datetime]");
+    var ts = timeEl ? Date.parse(timeEl.getAttribute("datetime")) : NaN;
+    var photo = w.querySelector(".tgme_widget_message_photo_wrap, .tgme_widget_message_video_thumb");
+    var img = "";
+    if (photo){
+      var m = (photo.getAttribute("style")||"").match(/url\(['"]?(.*?)['"]?\)/);
+      if (m) img = m[1];
+    }
+    var avEl = w.querySelector(".tgme_widget_message_user_photo img");
+    var viewsEl = w.querySelector(".tgme_widget_message_views");
+    if (!text && !img) return;
+    var lines = text.split("\n").map(function(x){return x.trim();}).filter(Boolean);
+    out.push({
+      id: postId, user: ch.user, name: ch.name, cat: ch.cat,
+      text: text, title: (lines[0] || ch.name).slice(0, 160),
+      ts: isNaN(ts) ? 0 : ts, img: img,
+      avatar: avEl ? avEl.getAttribute("src") : "",
+      views: viewsEl ? viewsEl.textContent.trim() : "",
+      url: "https://t.me/" + postId
+    });
+  });
+  return out.slice(-7); /* تازه‌ترین‌های هر کانال */
+}
+function fetchChannel(ch){
+  var target = "https://t.me/s/" + ch.user;
+  var order = PROXIES.map(function(_,i){ return PROXIES[(i + ch.idx) % PROXIES.length]; });
+  var attempt = function(i){
+    if (i >= order.length) return Promise.reject(new Error("all proxies failed"));
+    return fetchWithTimeout(order[i](target), 14000).then(function(html){
+      if (html.indexOf("tgme_widget_message") === -1) throw new Error("empty");
+      return parseChannel(html, ch);
+    }).catch(function(){ return attempt(i+1); });
+  };
+  return attempt(0);
+}
+
+/* ---------- بروزرسانی همه منابع ---------- */
+function refresh(manual){
+  if (loading) return Promise.resolve();
+  loading = true; doneCount = 0;
+  var btn = $("refreshBtn"); btn.disabled = true; btn.textContent = "در حال دریافت…";
+  CHANNELS.forEach(function(ch){ if (ch.state !== "ok") ch.state = "wait"; });
+  renderSources(); updateStatus();
+  if (!posts.size) renderSkeletons();
+
+  var queue = CHANNELS.slice(), newCount = 0;
+  var worker = function(){
+    var ch = queue.shift();
+    if (!ch) return Promise.resolve();
+    return fetchChannel(ch).then(function(list){
+      ch.state = list.length ? "ok" : "empty"; ch.count = list.length;
+      list.forEach(function(p){
+        if (!posts.has(p.id)) newCount++;
+        posts.set(p.id, p);
+      });
+    }).catch(function(){
+      ch.state = "bad"; ch.count = 0;
+    }).then(function(){
+      doneCount++; updateStatus(); renderSources(); render();
+      return worker();
+    });
+  };
+  var workers = [];
+  for (var i=0;i<6;i++) workers.push(worker());
+  return Promise.all(workers).then(function(){
+    loading = false;
+    btn.disabled = false; btn.textContent = "↻ بروزرسانی";
+    var ok = CHANNELS.filter(function(c){return c.state==="ok";}).length;
+    if (ok) lastOkAt = new Date();
+    nextAt = Date.now() + 5*60*1000;
+    updateStatus(); renderSources(); render();
+    if (manual) toast(ok ? ("بروزرسانی انجام شد؛ " + faNum(ok) + " منبع پاسخ داد" +
+        (newCount ? " و " + faNum(newCount) + " خبر تازه آمد" : ""))
+      : "هیچ منبعی پاسخ نداد؛ اتصال اینترنت را بررسی کنید");
+    else if (newCount && lastOkAt) toast(faNum(newCount) + " خبر تازه رسید");
+  });
+}
+function updateStatus(){
+  var ok = CHANNELS.filter(function(c){return c.state==="ok";}).length;
+  var bad = CHANNELS.filter(function(c){return c.state==="bad";}).length;
+  var total = CHANNELS.length;
+  $("progressBar").style.width = Math.round(doneCount/total*100) + "%";
+  $("progressWrap").style.display = loading ? "" : "none";
+  $("statusText").innerHTML = loading
+    ? "در حال دریافت از کانال‌ها… <b>" + faNum(doneCount) + " از " + faNum(total) + "</b>"
+    : "<b>" + faNum(posts.size) + " خبر</b> از <b>" + faNum(ok) + " منبع</b>" +
+      (bad ? " · " + faNum(bad) + " منبع پاسخ نداد" : "");
+  $("lastUpdate").textContent = lastOkAt
+    ? "آخرین بروزرسانی: " + new Intl.DateTimeFormat("fa-IR",
+        {hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Tehran"}).format(lastOkAt)
+    : "";
+  $("srcSummary").textContent = faNum(ok) + " موفق از " + faNum(total) + " کانال";
+  tickClock();
+}
+
+/* ---------- نمایش خبرها ---------- */
+function visiblePosts(){
+  var q = norm(query);
+  var list = Array.from(posts.values()).filter(function(p){
+    if (activeCat === "saved") { if (!saved.has(p.id)) return false; }
+    else if (activeCat !== "all" && p.cat !== activeCat) return false;
+    if (srcFilter && p.user !== srcFilter) return false;
+    if (q && norm(p.title + " " + p.text + " " + p.name).indexOf(q) === -1) return false;
+    return true;
+  });
+  list.sort(function(a,b){ return b.ts - a.ts; });
+  /* حذف خبر تکراری با متن یکسان در چند کانال */
+  var seen = {}, dedup = [];
+  list.forEach(function(p){
+    var key = norm(p.text).slice(0, 140);
+    if (key && seen[key]) return;
+    if (key) seen[key] = 1;
+    dedup.push(p);
+  });
+  return dedup;
+}
+function metaHtml(p){
+  var badge = p.user === "caronline" ? "car" : p.cat;
+  return '<div class="meta">' +
+    (p.avatar ? '<img class="av" src="'+esc(p.avatar)+'" alt="" loading="lazy" referrerpolicy="no-referrer">' : "") +
+    '<span class="ch">'+esc(p.name)+'</span>' +
+    '<span class="badge '+badge+'">'+CATS[badge]+'</span>' +
+    (p.ts ? '<time>'+relTime(p.ts)+'</time>' : "") +
+    (p.views ? '<span>👁 '+esc(p.views)+'</span>' : "") +
+    '</div>';
+}
+function actionsHtml(p){
+  var isSaved = saved.has(p.id);
+  return '<div class="actions">' +
+    '<button class="act" data-act="read" data-id="'+esc(p.id)+'">خواندن</button>' +
+    '<button class="act'+(isSaved?" saved":"")+'" data-act="save" data-id="'+esc(p.id)+'">' +
+      (isSaved ? "★ ذخیره شد" : "☆ ذخیره") + '</button>' +
+    '<button class="act" data-act="share" data-id="'+esc(p.id)+'">اشتراک</button>' +
+    '<a class="act" href="'+esc(p.url)+'" target="_blank" rel="noopener">منبع در تلگرام ↗</a>' +
+    '</div>';
+}
+function renderSkeletons(){
+  $("grid").innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  $("leadBox").innerHTML = ""; $("emptyBox").innerHTML = "";
+}
+function render(){
+  /* شمارنده تب‌ها */
+  ["all","war","khz"].forEach(function(c){
+    var n = c==="all" ? posts.size :
+      Array.from(posts.values()).filter(function(p){return p.cat===c;}).length;
+    document.querySelector('[data-count="'+c+'"]').textContent = faNum(n);
+  });
+  document.querySelector('[data-count="saved"]').textContent = faNum(saved.size);
+
+  var list = visiblePosts();
+  var lead = null;
+  if (activeCat === "all" && !query && !srcFilter && list.length){
+    lead = list.filter(function(p){ return p.img; })[0] || list[0];
+  }
+  $("leadBox").innerHTML = lead ?
+    '<article class="lead" data-act="read" data-id="'+esc(lead.id)+'">' +
+      (lead.img ? '<img src="'+esc(lead.img)+'" alt="" referrerpolicy="no-referrer">' : "") +
+      '<div class="body">' + metaHtml(lead) + '<h2>'+esc(lead.title)+'</h2>' +
+      '<p>'+esc(lead.text)+'</p></div></article>' : "";
+
+  var rest = lead ? list.filter(function(p){ return p.id !== lead.id; }) : list;
+  var page = rest.slice(0, shown);
+  $("grid").innerHTML = page.map(function(p){
+    var body = p.text.split("\n").slice(1).join("\n").trim() || p.text;
+    return '<article class="card">' +
+      (p.img ? '<img class="thumb" src="'+esc(p.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">' : "") +
+      '<div class="body">' + metaHtml(p) +
+      '<h3 data-act="read" data-id="'+esc(p.id)+'">'+esc(p.title)+'</h3>' +
+      (body && body !== p.title ? '<p class="txt">'+esc(body)+'</p>' : "") +
+      actionsHtml(p) + '</div></article>';
+  }).join("");
+
+  $("moreBtn").hidden = rest.length <= shown;
+  if (!list.length && !loading){
+    var msg;
+    if (!posts.size) msg = "<b>خبری دریافت نشد</b>هیچ‌کدام از کانال‌ها پاسخ ندادند. اتصال اینترنت را بررسی کنید و دوباره بروزرسانی کنید؛ در این صفحه خبر ساختگی نمایش داده نمی‌شود.";
+    else if (activeCat === "saved") msg = "<b>هنوز خبری ذخیره نکرده‌اید</b>با دکمه «ذخیره» زیر هر خبر، آن را اینجا نگه دارید. ذخیره‌ها در همین بازدید صفحه می‌مانند.";
+    else msg = "<b>خبری با این فیلتر نیست</b>جست‌وجو یا دسته‌بندی را تغییر دهید.";
+    $("emptyBox").innerHTML = '<div class="empty">'+msg+'</div>';
+  } else $("emptyBox").innerHTML = "";
+}
+
+/* ---------- وضعیت منابع ---------- */
+function renderSources(){
+  var html = "";
+  ["war","khz"].forEach(function(cat){
+    html += "<h4>"+CATS[cat]+"</h4><div class='src-grid'>";
+    CHANNELS.filter(function(c){return c.cat===cat;}).forEach(function(ch){
+      var st = ch.state==="ok" ? '<span class="st ok">● '+faNum(ch.count)+' خبر</span>'
+        : ch.state==="bad" ? '<span class="st bad">● پاسخ نداد</span>' +
+            '<button data-retry="'+esc(ch.user)+'">تلاش دوباره</button>'
+        : ch.state==="empty" ? '<span class="st wait">● پست عمومی ندارد</span>'
+        : '<span class="st wait">○ در حال دریافت…</span>';
+      html += '<div class="src-item"><a href="https://t.me/'+esc(ch.user)+
+        '" target="_blank" rel="noopener">'+esc(ch.name)+'</a>' +
+        '<span class="u">@'+esc(ch.user)+'</span>' + st + '</div>';
+    });
+    html += "</div>";
+  });
+  $("sourcesInner").innerHTML = html;
+}
+
+/* ---------- حالت خواندن ---------- */
+function openReader(p){
+  var isSaved = saved.has(p.id);
+  var when = p.ts ? new Intl.DateTimeFormat("fa-IR",
+    {weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit",
+     hour12:false,timeZone:"Asia/Tehran"}).format(p.ts) : "";
+  var safeText = esc(p.text).replace(/(https?:\/\/[^\s<]+)/g,
+    '<a href="$1" target="_blank" rel="noopener" dir="ltr">$1</a>');
+  $("sheet").innerHTML =
+    '<div class="bar">' + metaHtml(p) + '<span class="sp"></span>' +
+      '<button class="act" data-font="-1" aria-label="کوچک‌تر کردن متن">الف−</button>' +
+      '<button class="act" data-font="1" aria-label="بزرگ‌تر کردن متن">الف+</button>' +
+      '<button class="act" id="closeReader">بستن ✕</button></div>' +
+    (p.img ? '<img class="hero" src="'+esc(p.img)+'" alt="" referrerpolicy="no-referrer">' : "") +
+    '<h2>'+esc(p.title)+'</h2>' +
+    '<div class="full" style="--read-size:'+readSize+'px">'+safeText+'</div>' +
+    '<p style="color:var(--muted);font-size:13px">'+esc(when)+
+      (p.views ? ' · '+esc(p.views)+' بازدید' : "")+'</p>' +
+    '<div class="actions">' +
+      '<button class="act'+(isSaved?" saved":"")+'" data-act="save" data-id="'+esc(p.id)+'">' +
+        (isSaved?"★ ذخیره شد":"☆ ذخیره")+'</button>' +
+      '<button class="act" data-act="share" data-id="'+esc(p.id)+'">اشتراک</button>' +
+      '<a class="act" href="'+esc(p.url)+'" target="_blank" rel="noopener">مشاهده در تلگرام ↗</a>' +
+      '<a class="act" href="https://t.me/'+esc(p.user)+'" target="_blank" rel="noopener">کانال '+esc(p.name)+'</a>' +
+    '</div>';
+  $("overlay").classList.add("open");
+  $("sheet").scrollTop = 0;
+  $("closeReader").onclick = closeReader;
+  $("sheet").querySelectorAll("[data-font]").forEach(function(b){
+    b.onclick = function(){
+      readSize = Math.min(24, Math.max(13, readSize + Number(b.getAttribute("data-font"))*1.5));
+      var f = $("sheet").querySelector(".full");
+      if (f) f.style.setProperty("--read-size", readSize + "px");
+    };
+  });
+}
+function closeReader(){ $("overlay").classList.remove("open"); }
+$("overlay").addEventListener("click", function(e){ if (e.target === this) closeReader(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeReader(); });
+
+/* ---------- رویدادها ---------- */
+document.addEventListener("click", function(e){
+  var retry = e.target.closest("[data-retry]");
+  if (retry){
+    var ch = CHANNELS.filter(function(c){return c.user===retry.getAttribute("data-retry");})[0];
+    if (ch){ ch.state="wait"; renderSources();
+      fetchChannel(ch).then(function(list){
+        ch.state = list.length ? "ok" : "empty"; ch.count = list.length;
+        list.forEach(function(p){ posts.set(p.id,p); });
+      }).catch(function(){ ch.state="bad"; }).then(function(){
+        updateStatus(); renderSources(); render(); });
+    }
+    return;
+  }
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var p = posts.get(el.getAttribute("data-id"));
+  if (!p) return;
+  var act = el.getAttribute("data-act");
+  if (act === "read") openReader(p);
+  else if (act === "save"){
+    if (saved.has(p.id)){ saved.delete(p.id); toast("از ذخیره‌ها حذف شد"); }
+    else { saved.add(p.id); toast("ذخیره شد"); }
+    render();
+    if ($("overlay").classList.contains("open")) openReader(p);
+  }
+  else if (act === "share"){
+    var data = { title: p.title, text: p.title + "\n" + p.name, url: p.url };
+    if (navigator.share) navigator.share(data).catch(function(){});
+    else if (navigator.clipboard) navigator.clipboard.writeText(p.title + "\n" + p.url)
+      .then(function(){ toast("لینک خبر کپی شد"); });
+  }
+});
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-selected","false"); });
+    t.setAttribute("aria-selected","true");
+    activeCat = t.getAttribute("data-cat"); shown = 30; render();
+  });
+});
+$("search").addEventListener("input", function(){ query = this.value; shown = 30; render(); });
+(function(){
+  var sel = $("srcFilter");
+  ["war","khz"].forEach(function(cat){
+    var g = document.createElement("optgroup"); g.label = CATS[cat];
+    CHANNELS.filter(function(c){return c.cat===cat;}).forEach(function(ch){
+      var o = document.createElement("option");
+      o.value = ch.user; o.textContent = ch.name + " (@" + ch.user + ")";
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  });
+  sel.addEventListener("change", function(){ srcFilter = this.value; shown = 30; render(); });
+})();
+$("refreshBtn").addEventListener("click", function(){ refresh(true); });
+$("moreBtn").addEventListener("click", function(){ shown += 30; render(); });
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden && nextAt && Date.now() > nextAt) refresh(false);
+});
+
+/* ---------- شروع: دریافت هنگام باز شدن + هر ۵ دقیقه ---------- */
+renderSources();
+refresh(false);
+setInterval(function(){ refresh(false); }, 5*60*1000);
+</script>
+</body>
+</html>
